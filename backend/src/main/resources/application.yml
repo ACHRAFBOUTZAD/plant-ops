@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: industrial-ops-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/industrial_ops}
+    username: ${DB_USER:industrial}
+    password: ${DB_PASSWORD:industrial}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: industrial-ops
+      auto-offset-reset: latest
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  simulator:
+    enabled: ${SIMULATOR_ENABLED:true}
+    interval-ms: 3000
+  alerts:
+    cycle-time-warning-ms: 15000
+  kpi:
+    snapshot-interval-ms: 60000
+
+logging:
+  level:
+    com.industrial.ops: INFO
+    org.apache.kafka: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"

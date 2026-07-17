@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm graphite control-room palette */
+  --bg: oklch(0.185 0.008 80);
+  --bg-raised: oklch(0.225 0.01 80);
+  --bg-inset: oklch(0.155 0.008 80);
+  --line: oklch(0.32 0.012 80);
+  --ink: oklch(0.93 0.01 85);
+  --ink-dim: oklch(0.68 0.015 82);
+  --ink-faint: oklch(0.5 0.015 82);
+
+  /* Signal colors */
+  --amber: oklch(0.78 0.16 75);
+  --amber-deep: oklch(0.62 0.14 65);
+  --run: oklch(0.72 0.17 150);
+  --down: oklch(0.62 0.21 27);
+  --maint: oklch(0.7 0.1 240);
+  --idle: oklch(0.6 0.02 80);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-inset: var(--bg-inset);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-amber: var(--amber);
+  --color-amber-deep: var(--amber-deep);
+  --color-run: var(--run);
+  --color-down: var(--down);
+  --color-maint: var(--maint);
+  --color-idle: var(--idle);
+  --font-display: var(--font-big-shoulders);
+  --font-sans: var(--font-archivo);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-archivo), sans-serif;
+}
+
+/* Themed scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--amber-deep);
+}
+
+.font-display {
+  font-family: var(--font-big-shoulders), sans-serif;
+}
+
+/* Hazard stripe accent used on the shell header */
+.hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--amber-deep) 0 14px,
+    transparent 14px 28px
+  );
+}
+
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feed-in {
+  animation: feed-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-in,
+  .pulse-dot {
+    animation: none;
+  }
+}
