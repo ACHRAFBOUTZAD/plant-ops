@@ -59,14 +59,18 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # Docker image names must be lowercase; github.repository may contain uppercase
+      - name: Compute lowercase image prefix
+        id: image
+        run: echo "prefix=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
       - name: Build and push backend image
         uses: docker/build-push-action@v6
         with:
           context: backend
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}/backend:latest
-            ghcr.io/${{ github.repository }}/backend:${{ github.sha }}
+            ${{ steps.image.outputs.prefix }}/backend:latest
+            ${{ steps.image.outputs.prefix }}/backend:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Build and push frontend image
@@ -75,7 +79,7 @@ jobs:
           context: frontend
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}/frontend:latest
-            ghcr.io/${{ github.repository }}/frontend:${{ github.sha }}
+            ${{ steps.image.outputs.prefix }}/frontend:latest
+            ${{ steps.image.outputs.prefix }}/frontend:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
